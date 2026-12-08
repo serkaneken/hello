@@ -32,7 +32,7 @@
       <div class="clearfix gutter-md-spacious m-4">
         <div class="float-left col-md-4">
           <img class="width-full" src="me.jpg" alt="Serkan Eken" />
-          <a href="Serkan_Eken_CV.pdf" class="cv-link" id="cv-link" download></a>
+          <a href="Serkan_Eken_CV.pdf" class="cv-link" id="cv-link" target="_blank" rel="noopener"></a>
         </div>
         <div class="float-left col-md-8">
           <div class="lang-switcher">
@@ -110,7 +110,7 @@ ${project("Scotty: ilk çalışan", "", "Ulaşım girişiminin ilk çalışanı 
 <p>Startups and innovation are where I feel most at home. I like environments where engineering decisions have real weight.</p>
 <p>Away from the screen: motorcycles, cycling, fitness, and a cat. Soundtrack: techno &amp; deep house.</p>
 ${LINKS}`,
-          cv: "Download CV",
+          cv: "View CV",
           work: WORK_EN,
         },
         tr: {
@@ -123,7 +123,7 @@ ${LINKS}`,
 <p>Startup'lar ve inovasyon benim en rahat hissettiğim alan. Mühendislik kararlarının gerçek ağırlık taşıdığı ortamları severim.</p>
 <p>Ekranın dışında: motosiklet, bisiklet, fitness ve bir kedi. Müzik: techno &amp; deep house.</p>
 ${LINKS}`,
-          cv: "CV İndir",
+          cv: "CV'yi Gör",
           work: WORK_TR,
         },
       };
@@ -132,7 +132,7 @@ ${LINKS}`,
         const t = translations[lang];
         document.getElementById("content-area").innerHTML = t.html;
         document.getElementById("work-area").innerHTML = t.work;
-        document.getElementById("cv-link").textContent = "↓ " + t.cv;
+        document.getElementById("cv-link").textContent = t.cv + " ↗";
         document.documentElement.lang = t.lang;
         document.querySelectorAll(".lang-switcher button").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.lang === lang);
