@@ -32,6 +32,7 @@
       <div class="clearfix gutter-md-spacious m-4">
         <div class="float-left col-md-4">
           <img class="width-full" src="me.jpg" alt="Serkan Eken" />
+          <a href="Serkan_Eken_CV.pdf" class="cv-link" id="cv-link" download></a>
         </div>
         <div class="float-left col-md-8">
           <div class="lang-switcher">
@@ -41,17 +42,62 @@
           <div class="markdown-body" id="content-area"></div>
         </div>
       </div>
+      <div class="clearfix gutter-md-spacious m-4">
+        <div class="float-left col-12">
+          <div class="markdown-body" id="work-area"></div>
+        </div>
+      </div>
     </div>
 
     <script>
       const LINKS = `<p>
   <a href="https://github.com/serkaneken">@github</a><br>
   <a href="https://www.linkedin.com/in/serkaneken/">@linkedin</a><br>
-  <a href="https://stackoverflow.com/users/8304918/serkan-eken">@stackOverflow</a>
+  <a href="https://stackoverflow.com/users/8304918/serkan-eken">@stackOverflow</a><br>
+  <a href="mailto:serkanatwork@gmail.com">serkanatwork@gmail.com</a>
 </p>`;
 
-      const cvLink = (label) =>
-        `<a href="Serkan_Eken_CV.pdf" class="cv-link" download>↓ ${label}</a>`;
+      const project = (name, url, desc, stack) =>
+        `<div class="project">
+  <p class="project-title"><strong>${name}</strong>${
+    url ? ` · <a href="${url}" target="_blank" rel="noopener">${url.replace(/^https:\/\/(www\.)?/, "")}</a>` : ""
+  }</p>
+  <p>${desc}</p>
+  <p class="stack">${stack}</p>
+</div>`;
+
+      const WORK_EN = `<div class="clearfix gutter-md-spacious"><div class="float-left col-md-6"><h2>Selected work</h2>
+${project("Türkiye Basketball Federation", "https://www.tbf.org.tr", "Contributed to the modernization of the federation's public website with up-to-date front-end technologies. Now live.", "Fair Teknoloji")}
+${project("Digital participation bank", "", "Core features of a licensed digital bank's mobile app (accounts, transfers, financing, FX) and its web apps. Supported the bank through its operating license and Central Bank inspections. <em>Confidential.</em>", "Vue 3 · Nuxt 3 · Pinia · TypeScript · Playwright")}
+${project("Fintech risk dashboard", "", "Real-time risk monitoring dashboard that turns live data into clear charts and alerts. <em>Confidential.</em>", "React · TypeScript · Recharts")}
+${project("Yanyana", "", "First release of an AI-assisted, interactive education platform for children with autism, with rich interactive UI.", "Flutter · PlayCanvas · Innova (Turk Telekom)")}
+${project("TTWiFi (AKM)", "", "Led the UI/UX modernization of Turk Telekom's WiFi portal and delivered a fully reworked interface.", "Vue 2 · Vuex · SASS · Innova (Turk Telekom)")}
+${project("MobilPort", "", "Sole developer of Turk Telekom's employee engagement app: features, maintenance, Android/iOS releases and the upgrade from Ionic 5 to Ionic 7.", "Angular · Ionic · Cordova · TypeScript · Innova (Turk Telekom)")}
+</div><div class="float-left col-md-6"><h2>Side projects</h2>
+${project("Magnetizy", "https://github.com/serkaneken/magnetizy", "AI business assistant for small businesses. Answers customers on WhatsApp and web chat from the business's own knowledge base, turns chats into appointments and follow-ups, and sends the owner a weekly summary. Multi-tenant, with Postgres row-level security.", "Next.js · TypeScript · Turborepo · Drizzle · pgvector · BullMQ · Playwright")}
+${project("Closr", "https://github.com/serkaneken/closr", "AI sales assistant with culture-aware suggestions for 8 countries: call prep, objection handling, follow-up messages and deal tracking. Free and Pro plans via Stripe.", "Nuxt 3 · Vue 3 · TypeScript · Supabase · Stripe · Claude API · Tailwind")}
+<h2>Earlier work</h2>
+${project("TTPort intranet", "", "Redesigned every page of Turk Telekom's TTPort intranet with an improved UI/UX.", "HTML · CSS · jQuery · SharePoint Designer · Innova (Turk Telekom)")}
+${project("Warehouse management app", "", "Web app for an e-commerce infrastructure provider's warehouses, with barcode scanning and shelf organization on terminal devices.", "Nuxt.js · Vue 2 · Vuex · Element UI · Ticimax")}
+${project("Gelal: payments and cargo tracking", "", "Designed and built the payment and cargo tracking screens of Gelal's customer and transporter web apps, and made the company website responsive.", "Vue 2 · Bootstrap · .NET Core MVC · Gelal")}
+${project("Scotty: employee #1", "", "First employee of the ride-hailing startup (ID #1 in the database). Built the company website in React and worked on the driver and passenger apps in React Native.", "React · React Native · Scotty")}</div></div>`;
+
+      const WORK_TR = `<div class="clearfix gutter-md-spacious"><div class="float-left col-md-6"><h2>Öne çıkan işler</h2>
+${project("Türkiye Basketbol Federasyonu", "https://www.tbf.org.tr", "Federasyonun herkese açık sitesinin güncel front-end teknolojileriyle modernizasyonuna katkı verdim. Site yayında.", "Fair Teknoloji")}
+${project("Dijital katılım bankası", "", "Lisanslı bir dijital bankanın mobil uygulamasında hesaplar, transfer, finansman ve döviz gibi temel özellikler ile web uygulamaları. Faaliyet izni ve Merkez Bankası denetim süreçlerine destek verdim. <em>Gizli.</em>", "Vue 3 · Nuxt 3 · Pinia · TypeScript · Playwright")}
+${project("Fintech risk paneli", "", "Canlı veriyi net grafiklere ve uyarılara dönüştüren gerçek zamanlı risk izleme paneli. <em>Gizli.</em>", "React · TypeScript · Recharts")}
+${project("Yanyana", "", "Otizmli çocuklar için yapay zekâ destekli, etkileşimli eğitim platformunun ilk sürümü.", "Flutter · PlayCanvas · Innova (Türk Telekom)")}
+${project("TTWiFi (AKM)", "", "Türk Telekom WiFi portalının arayüz ve kullanıcı deneyimi yenilemesini yürüttüm, arayüzü baştan yaptım.", "Vue 2 · Vuex · SASS · Innova (Türk Telekom)")}
+${project("MobilPort", "", "Türk Telekom'un çalışan bağlılığı uygulamasının tek geliştiricisi: yeni özellikler, bakım, Android/iOS sürümleri ve Ionic 5'ten 7'ye geçiş.", "Angular · Ionic · Cordova · TypeScript · Innova (Türk Telekom)")}
+</div><div class="float-left col-md-6"><h2>Yan projeler</h2>
+${project("Magnetizy", "https://github.com/serkaneken/magnetizy", "Küçük işletmeler için yapay zekâ iş asistanı. İşletmenin kendi bilgi tabanıyla WhatsApp ve web sohbetinde müşterilere cevap verir, sohbetleri randevu ve takibe dönüştürür, işletme sahibine haftalık özet gönderir. Postgres satır düzeyi güvenliğiyle çok kiracılı.", "Next.js · TypeScript · Turborepo · Drizzle · pgvector · BullMQ · Playwright")}
+${project("Closr", "https://github.com/serkaneken/closr", "8 ülke için kültüre duyarlı öneriler sunan yapay zekâ satış asistanı: görüşme hazırlığı, itiraz yanıtları, takip mesajları ve fırsat takibi. Stripe ile ücretsiz ve Pro planlar.", "Nuxt 3 · Vue 3 · TypeScript · Supabase · Stripe · Claude API · Tailwind")}
+<h2>Önceki işler</h2>
+${project("TTPort intraneti", "", "Türk Telekom'un TTPort intranetinin tüm sayfalarını daha iyi bir arayüz ve kullanıcı deneyimiyle yeniden tasarladım.", "HTML · CSS · jQuery · SharePoint Designer · Innova (Türk Telekom)")}
+${project("Depo yönetim uygulaması", "", "Bir e-ticaret altyapı sağlayıcısının depoları için barkod okuma ve terminal cihazlarla raf düzenleme özellikli web uygulaması.", "Nuxt.js · Vue 2 · Vuex · Element UI · Ticimax")}
+${project("Gelal: ödeme ve kargo takibi", "", "Gelal'in müşteri ve taşıyıcı web uygulamalarının ödeme ve kargo takip ekranlarını tasarlayıp geliştirdim, şirket sitesini responsive hale getirdim.", "Vue 2 · Bootstrap · .NET Core MVC · Gelal")}
+${project("Scotty: ilk çalışan", "", "Ulaşım girişiminin ilk çalışanı (veritabanında #1 ID). Şirket sitesini React ile geliştirdim, sürücü ve yolcu uygulamalarında React Native ile çalıştım.", "React · React Native · Scotty")}</div></div>`;
+
 
       const translations = {
         en: {
@@ -63,8 +109,9 @@
 <p>Agile by nature, disciplined by choice. I follow the industry closely and bring what actually matters into practice — not just what's trending.</p>
 <p>Startups and innovation are where I feel most at home. I like environments where engineering decisions have real weight.</p>
 <p>Away from the screen: motorcycles, cycling, fitness, and a cat. Soundtrack: techno &amp; deep house.</p>
-${LINKS}
-${cvLink("Download CV")}`,
+${LINKS}`,
+          cv: "Download CV",
+          work: WORK_EN,
         },
         tr: {
           lang: "tr",
@@ -75,14 +122,17 @@ ${cvLink("Download CV")}`,
 <p>Doğası gereği çevik, tercihen disiplinli. Sektörü yakından takip eder, gerçekten işe yarayanı pratiğe dökerim — sadece trend olanı değil.</p>
 <p>Startup'lar ve inovasyon benim en rahat hissettiğim alan. Mühendislik kararlarının gerçek ağırlık taşıdığı ortamları severim.</p>
 <p>Ekranın dışında: motosiklet, bisiklet, fitness ve bir kedi. Müzik: techno &amp; deep house.</p>
-${LINKS}
-${cvLink("CV İndir")}`,
+${LINKS}`,
+          cv: "CV İndir",
+          work: WORK_TR,
         },
       };
 
       function setLang(lang) {
         const t = translations[lang];
         document.getElementById("content-area").innerHTML = t.html;
+        document.getElementById("work-area").innerHTML = t.work;
+        document.getElementById("cv-link").textContent = "↓ " + t.cv;
         document.documentElement.lang = t.lang;
         document.querySelectorAll(".lang-switcher button").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.lang === lang);
